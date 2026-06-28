@@ -5,6 +5,6 @@ spring:
   application:
     name: ms-productos
   r2dbc:
-    url: r2dbc:postgresql://${DB_HOST:ep-wandering-flower-atr9nncx-pooler.c-9.us-east-1.aws.neon.tech}:${DB_PORT:5432}/${DB_NAME:productos}?sslMode=${DB_SSL_MODE:require}&channel_binding=require
+    url: r2dbc:postgresql://neondb_owner:npg_gM4z9SPJYfLR@ep-mute-grass-atpsky4f-pooler.c-9.us-east-1.aws.neon.tech/product?sslmode=require
     username: ${DB_USER:neondb_owner}
-    password: ${DB_PASSWORD:npg_tIe3BA1RvkJo}
+    password: ${DB_PASSWORD:npg_gM4z9SPJYfLR}

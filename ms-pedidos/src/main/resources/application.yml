@@ -5,9 +5,9 @@ spring:
   application:
     name: ms-pedidos
   r2dbc:
-    url: r2dbc:postgresql://${DB_HOST:ep-wandering-flower-atr9nncx-pooler.c-9.us-east-1.aws.neon.tech}/${DB_NAME:pedidos}?sslMode=${DB_SSL_MODE:require}
+    url: r2dbc:postgresql://neondb_owner:npg_gM4z9SPJYfLR@ep-mute-grass-atpsky4f-pooler.c-9.us-east-1.aws.neon.tech/orders?sslmode=require
     username: ${DB_USER:neondb_owner}
-    password: ${DB_PASSWORD:npg_tIe3BA1RvkJo}
+    password: ${DB_PASSWORD:npg_gM4z9SPJYfLR}
 
 servicios:
   productos-url: ${PRODUCTOS_SERVICE_URL:http://localhost:8081}

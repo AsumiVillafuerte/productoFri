@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ms-pedidos-deployment
+  namespace: ms-pedidos-namespace
+  labels:
+    app: ms-pedidos
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: ms-pedidos-deployment
+
+  template:
+    metadata:
+      labels:
+        app: ms-pedidos-deployment
+
+    spec:
+      containers:
+        - name: ms-pedidos-container
+          image: asumi27/ms-pedidos:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8082
+
+          env:
+            - name: SERVER_PORT
+              value: "8082"
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: ms-pedidos-secret
+                  key: DB_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ms-pedidos-secret
+                  key: DB_PASSWORD
+
+            - name: PRODUCTOS_SERVICE_URL
+              value: "http://ms-productos.ms-productos-namespace.svc.cluster.local:8081"

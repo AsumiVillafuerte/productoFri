@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ms-productos-deployment
+  namespace: ms-productos-namespace
+  labels:
+    app: ms-productos
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: ms-productos-deployment
+
+  template:
+    metadata:
+      labels:
+        app: ms-productos-deployment
+
+    spec:
+      containers:
+        - name: ms-productos
+          image: asumi27/ms-productos:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8081
+
+          env:
+            - name: SERVER_PORT
+              value: "8081"
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: ms-productos-secret
+                  key: DB_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ms-productos-secret
+                  key: DB_PASSWORD

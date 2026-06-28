@@ -18,12 +18,12 @@ public class ProductoService implements IProductoServicePort {
 
     @Override
     public Flux<Producto> findAll() {
-        return null;
+        return repositoryPort.findAllActive();
     }
 
     @Override
     public Mono<Producto> findById(Long id) {
-        return null;
+        return repositoryPort.findById(id);
     }
 
     @Override
@@ -45,7 +45,7 @@ public class ProductoService implements IProductoServicePort {
 
     @Override
     public Mono<Void> delete(Long id) {
-        return findById(id)
+        return repositoryPort.findById(id)
                 .flatMap(p -> {
                     p.setActive(false);
                     return repositoryPort.save(p);
