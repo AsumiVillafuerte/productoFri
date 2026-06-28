@@ -37,7 +37,6 @@ spec:
                 secretKeyRef:
                   name: ms-pedidos-secret
                   key: DB_USER
-
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -45,4 +44,4 @@ spec:
                   key: DB_PASSWORD
 
             - name: PRODUCTOS_SERVICE_URL
-              value: "http://ms-productos.ms-productos-namespace.svc.cluster.local:8081"
+              value: "https://reimagined-space-waffle-pjg4jg96gx492rgx7-8081.app.github.dev"
